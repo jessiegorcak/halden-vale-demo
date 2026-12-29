@@ -12,7 +12,7 @@ import { FLOOR_TIERS, FloorTier } from './data/residences';
 const VALID_MODES: Atmosphere[] = ['morning', 'midday', 'golden', 'night'];
 
 export function App() {
-  const [atmosphere, setAtmosphere] = useState<Atmosphere>('morning');
+  const [atmosphere, setAtmosphere] = useState<Atmosphere>('golden');
   const [selectedPlanId, setSelectedPlanId] = useState<string>('crown-41');
   const [calcPrice, setCalcPrice] = useState<number>(FLOOR_TIERS[2].priceCad);
   const [calcSqFt, setCalcSqFt] = useState<number>(FLOOR_TIERS[2].interiorSqFt);
@@ -22,7 +22,7 @@ export function App() {
 
   useEffect(() => {
     try {
-      const saved = window.localStorage.getItem('halden-vale:time-of-day') as Atmosphere | null;
+      const saved = window.localStorage.getItem('halden-vale:time-of-day:v2') as Atmosphere | null;
       if (saved && VALID_MODES.includes(saved)) setAtmosphere(saved);
     } catch {
       // ignore

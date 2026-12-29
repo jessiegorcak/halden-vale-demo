@@ -4,9 +4,9 @@ import { Sunrise, Sun, Sunset, Moon, ArrowDown } from 'lucide-react';
 export type Atmosphere = 'morning' | 'midday' | 'golden' | 'night';
 
 const FRAME_COUNT = 56;
-const STORAGE_KEY = 'halden-vale:time-of-day';
+const STORAGE_KEY = 'halden-vale:time-of-day:v2';
 
-const ATMOSPHERE_ORDER: Atmosphere[] = ['morning', 'midday', 'golden', 'night'];
+const ATMOSPHERE_ORDER: Atmosphere[] = ['golden', 'morning', 'midday', 'night'];
 
 const ATMOSPHERE_META: Record<
   Atmosphere,
@@ -78,7 +78,10 @@ export const DroneScrollHero: React.FC<DroneScrollHeroProps> = ({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const framesRef = useRef<(HTMLImageElement | null)[]>(new Array(FRAME_COUNT).fill(null));
   const lastDrawnFrame = useRef<number>(-1);
-  const preloadedRef = useRef<Set<Atmosphere>>(new Set(['morning']));
+  const lastDrawnActualFrame = useRef<number>(-1);
+  const targetFrameRef = useRef<number>(0);
+  const loadedCountRef = useRef<number>(0);
+  const preloadedRef = useRef<Set<Atmosphere>>(new Set(['golden']));
   const radioRefs = useRef<Record<Atmosphere, HTMLButtonElement | null>>({
     morning: null,
     midday: null,
@@ -122,11 +125,13 @@ export const DroneScrollHero: React.FC<DroneScrollHeroProps> = ({
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
+    let actualIdx = index;
     let img = framesRef.current[index];
     if (!img) {
       for (let i = index; i >= 0; i--) {
         if (framesRef.current[i]) {
           img = framesRef.current[i];
+          actualIdx = i;
           break;
         }
       }
@@ -145,16 +150,20 @@ export const DroneScrollHero: React.FC<DroneScrollHeroProps> = ({
     const scale = Math.max(targetW / img.naturalWidth, targetH / img.naturalHeight);
     const drawW = img.naturalWidth * scale;
     const drawH = img.naturalHeight * scale;
-    const focalX = rect.width < 640 ? 0.62 : 0.5;
+    const focalX = rect.width < 640 ? 0.56 : 0.5;
     const dx = (targetW - drawW) * focalX;
     const dy = (targetH - drawH) / 2;
 
     ctx.clearRect(0, 0, targetW, targetH);
     ctx.drawImage(img, dx, dy, drawW, drawH);
     lastDrawnFrame.current = index;
+    lastDrawnActualFrame.current = actualIdx;
+    canvas.dataset.frame = String(actualIdx);
+    canvas.dataset.targetFrame = String(index);
+    canvas.dataset.loadedFrames = String(loadedCountRef.current);
   };
 
-  // Progressively preload all 56 drone approach zoom frames across every atmosphere after initial paint
+  // Progressively preload all 56 drone approach zoom frames immediately on mount
   useEffect(() => {
     let cancelled = false;
     const order: number[] = [];
@@ -164,7 +173,7 @@ export const DroneScrollHero: React.FC<DroneScrollHeroProps> = ({
     }
 
     let cursor = 0;
-    const concurrency = 4;
+    const concurrency = 6;
 
     const next = () => {
       if (cancelled || cursor >= order.length) return;
@@ -175,22 +184,26 @@ export const DroneScrollHero: React.FC<DroneScrollHeroProps> = ({
       img.onload = () => {
         if (cancelled) return;
         framesRef.current[idx] = img;
+        loadedCountRef.current += 1;
         if (idx === 0) {
           setFramesReady(true);
-          drawFrame(0);
+          drawFrame(targetFrameRef.current);
+        } else if (
+          idx === targetFrameRef.current ||
+          (idx <= targetFrameRef.current && idx > lastDrawnActualFrame.current)
+        ) {
+          drawFrame(targetFrameRef.current);
+        } else if (canvasRef.current) {
+          canvasRef.current.dataset.loadedFrames = String(loadedCountRef.current);
         }
         next();
       };
       img.onerror = () => next();
     };
 
-    const start = () => {
-      for (let c = 0; c < concurrency; c++) next();
-    };
-    const t = window.setTimeout(start, 250);
+    for (let c = 0; c < concurrency; c++) next();
     return () => {
       cancelled = true;
-      window.clearTimeout(t);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -207,7 +220,8 @@ export const DroneScrollHero: React.FC<DroneScrollHeroProps> = ({
       setProgress(raw);
 
       const frameIdx = Math.min(FRAME_COUNT - 1, Math.round(raw * (FRAME_COUNT - 1)));
-      if (frameIdx !== lastDrawnFrame.current) {
+      targetFrameRef.current = frameIdx;
+      if (frameIdx !== lastDrawnFrame.current || lastDrawnActualFrame.current !== frameIdx) {
         drawFrame(frameIdx);
       }
     };
@@ -273,7 +287,7 @@ export const DroneScrollHero: React.FC<DroneScrollHeroProps> = ({
         {ATMOSPHERE_ORDER.map((id) => {
           const item = ATMOSPHERE_META[id];
           const active = atmosphere === id;
-          const isInitial = id === 'morning';
+          const isInitial = id === 'golden';
           return (
             <img
               key={id}
@@ -302,14 +316,14 @@ export const DroneScrollHero: React.FC<DroneScrollHeroProps> = ({
               ? 0
               : atmosphere === 'golden'
                 ? 1
-                : Math.min(1, Math.max(0, (progress - 0.01) / 0.07)),
+                : Math.min(1, Math.max(0, (progress - 0.005) / 0.045)),
             filter:
               atmosphere === 'morning'
-                ? 'brightness(1.16) saturate(0.92) hue-rotate(-14deg) contrast(1.04)'
+                ? 'brightness(1.12) saturate(0.88) contrast(1.03)'
                 : atmosphere === 'midday'
-                  ? 'brightness(1.24) saturate(1.05) hue-rotate(-18deg) contrast(1.06)'
+                  ? 'brightness(1.18) saturate(0.95) contrast(1.05)'
                   : atmosphere === 'night'
-                    ? 'brightness(0.56) saturate(1.18) hue-rotate(190deg) contrast(1.18)'
+                    ? 'brightness(0.58) contrast(1.16) saturate(0.85)'
                     : 'none',
           }}
           className="absolute inset-0 w-full h-full transition-[filter] duration-700 pointer-events-none"
