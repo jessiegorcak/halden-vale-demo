@@ -156,7 +156,6 @@ export const DroneScrollHero: React.FC<DroneScrollHeroProps> = ({
 
   // Progressively preload all 56 drone approach zoom frames across every atmosphere after initial paint
   useEffect(() => {
-    if (framesReady) return;
     let cancelled = false;
     const order: number[] = [];
     for (let i = 0; i < FRAME_COUNT; i += 4) order.push(i);
@@ -193,7 +192,8 @@ export const DroneScrollHero: React.FC<DroneScrollHeroProps> = ({
       cancelled = true;
       window.clearTimeout(t);
     };
-  }, [framesReady]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     let rafId = 0;
