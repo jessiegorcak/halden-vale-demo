@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
-import { DroneScrollHero } from './components/DroneScrollHero';
+import { DroneScrollHero, type Atmosphere } from './components/DroneScrollHero';
 import { TowerFloorSelector } from './components/TowerFloorSelector';
 import { PanoramaTour } from './components/PanoramaTour';
 import { InteractiveFloorPlans } from './components/InteractiveFloorPlans';
@@ -9,13 +9,25 @@ import { NeighbourhoodMap } from './components/NeighbourhoodMap';
 import { PrivateShowingForm } from './components/PrivateShowingForm';
 import { FLOOR_TIERS, FloorTier } from './data/residences';
 
+const VALID_MODES: Atmosphere[] = ['morning', 'midday', 'golden', 'night'];
+
 export function App() {
+  const [atmosphere, setAtmosphere] = useState<Atmosphere>('morning');
   const [selectedPlanId, setSelectedPlanId] = useState<string>('crown-41');
   const [calcPrice, setCalcPrice] = useState<number>(FLOOR_TIERS[2].priceCad);
   const [calcSqFt, setCalcSqFt] = useState<number>(FLOOR_TIERS[2].interiorSqFt);
   const [preselectedResidence, setPreselectedResidence] = useState<string>(
     `${FLOOR_TIERS[0].name} (${FLOOR_TIERS[0].levels})`
   );
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem('halden-vale:time-of-day') as Atmosphere | null;
+      if (saved && VALID_MODES.includes(saved)) setAtmosphere(saved);
+    } catch {
+      // ignore
+    }
+  }, []);
 
   const handleSelectPlan = (planId: string) => {
     setSelectedPlanId(planId);
@@ -33,11 +45,13 @@ export function App() {
     document.getElementById('showing')?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const isDaylight = atmosphere === 'morning' || atmosphere === 'midday';
+
   return (
     <div className="min-h-screen bg-obsidian text-travertine">
-      <Navbar />
+      <Navbar isDaylight={isDaylight} />
       <main>
-        <DroneScrollHero />
+        <DroneScrollHero atmosphere={atmosphere} onAtmosphereChange={setAtmosphere} />
 
         {/* Architectural Manifesto Strip */}
         <section className="bg-obsidian text-travertine py-16 sm:py-20 border-b hairline-dark">
