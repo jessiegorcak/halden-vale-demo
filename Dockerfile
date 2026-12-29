@@ -1,7 +1,7 @@
 FROM node:24-slim
 WORKDIR /app
 COPY package*.json ./
-RUN npm ci
+RUN NODE_ENV=development npm ci --include=dev
 COPY . .
 RUN npm run build
 ENV NODE_ENV=production
