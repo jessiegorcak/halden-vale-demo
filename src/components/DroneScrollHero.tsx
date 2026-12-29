@@ -145,7 +145,8 @@ export const DroneScrollHero: React.FC<DroneScrollHeroProps> = ({
     const scale = Math.max(targetW / img.naturalWidth, targetH / img.naturalHeight);
     const drawW = img.naturalWidth * scale;
     const drawH = img.naturalHeight * scale;
-    const dx = (targetW - drawW) / 2;
+    const focalX = rect.width < 640 ? 0.62 : 0.5;
+    const dx = (targetW - drawW) * focalX;
     const dy = (targetH - drawH) / 2;
 
     ctx.clearRect(0, 0, targetW, targetH);
@@ -153,9 +154,9 @@ export const DroneScrollHero: React.FC<DroneScrollHeroProps> = ({
     lastDrawnFrame.current = index;
   };
 
-  // Load golden-hour scroll sequence frames only when Golden Hour is selected or user scrolls into it
+  // Progressively preload all 56 drone approach zoom frames across every atmosphere after initial paint
   useEffect(() => {
-    if (atmosphere !== 'golden' || framesReady) return;
+    if (framesReady) return;
     let cancelled = false;
     const order: number[] = [];
     for (let i = 0; i < FRAME_COUNT; i += 4) order.push(i);
@@ -184,11 +185,15 @@ export const DroneScrollHero: React.FC<DroneScrollHeroProps> = ({
       img.onerror = () => next();
     };
 
-    for (let c = 0; c < concurrency; c++) next();
+    const start = () => {
+      for (let c = 0; c < concurrency; c++) next();
+    };
+    const t = window.setTimeout(start, 250);
     return () => {
       cancelled = true;
+      window.clearTimeout(t);
     };
-  }, [atmosphere, framesReady]);
+  }, [framesReady]);
 
   useEffect(() => {
     let rafId = 0;
@@ -201,11 +206,9 @@ export const DroneScrollHero: React.FC<DroneScrollHeroProps> = ({
       const raw = Math.min(1, Math.max(0, -rect.top / scrollable));
       setProgress(raw);
 
-      if (atmosphere === 'golden') {
-        const frameIdx = Math.min(FRAME_COUNT - 1, Math.round(raw * (FRAME_COUNT - 1)));
-        if (frameIdx !== lastDrawnFrame.current) {
-          drawFrame(frameIdx);
-        }
+      const frameIdx = Math.min(FRAME_COUNT - 1, Math.round(raw * (FRAME_COUNT - 1)));
+      if (frameIdx !== lastDrawnFrame.current) {
+        drawFrame(frameIdx);
       }
     };
 
@@ -290,14 +293,44 @@ export const DroneScrollHero: React.FC<DroneScrollHeroProps> = ({
           );
         })}
 
-        {/* Scroll-scrubbed Golden Hour Drone Sequence Canvas */}
+        {/* Scroll-scrubbed 56-frame Drone Zoom Sequence Canvas — active in ALL 4 atmospheres */}
         <canvas
           ref={canvasRef}
           aria-hidden="true"
-          className={`absolute inset-0 w-full h-full transition-opacity duration-700 ${
-            atmosphere === 'golden' && framesReady ? 'opacity-100' : 'opacity-0 pointer-events-none'
-          }`}
+          style={{
+            opacity: !framesReady
+              ? 0
+              : atmosphere === 'golden'
+                ? 1
+                : Math.min(1, Math.max(0, (progress - 0.01) / 0.07)),
+            filter:
+              atmosphere === 'morning'
+                ? 'brightness(1.16) saturate(0.92) hue-rotate(-14deg) contrast(1.04)'
+                : atmosphere === 'midday'
+                  ? 'brightness(1.24) saturate(1.05) hue-rotate(-18deg) contrast(1.06)'
+                  : atmosphere === 'night'
+                    ? 'brightness(0.56) saturate(1.18) hue-rotate(190deg) contrast(1.18)'
+                    : 'none',
+          }}
+          className="absolute inset-0 w-full h-full transition-[filter] duration-700 pointer-events-none"
         />
+        {/* Live atmospheric tint overlay layered over the zoom sequence */}
+        {framesReady && progress > 0.02 && atmosphere !== 'golden' && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 transition-opacity duration-500"
+            style={{
+              opacity: Math.min(1, (progress - 0.02) / 0.08),
+              background:
+                atmosphere === 'morning'
+                  ? 'linear-gradient(180deg, rgba(186,230,253,0.18) 0%, rgba(254,243,199,0.08) 55%, transparent 100%)'
+                  : atmosphere === 'midday'
+                    ? 'linear-gradient(180deg, rgba(125,211,252,0.2) 0%, rgba(255,255,255,0.06) 55%, transparent 100%)'
+                    : 'linear-gradient(180deg, rgba(8,18,44,0.44) 0%, rgba(15,23,42,0.22) 60%, rgba(245,158,11,0.12) 100%)',
+              mixBlendMode: atmosphere === 'night' ? 'multiply' : 'screen',
+            }}
+          />
+        )}
 
         {/* Adaptive atmospheric readability scrims: crisp & airy in daylight, cinematic vignette at dusk/night */}
         {isDay ? (
