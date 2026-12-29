@@ -172,8 +172,8 @@ export const TowerFloorSelector: React.FC<Props> = ({
               </div>
 
               {/* Price + Key Metrics */}
-              <div className="grid grid-cols-2 sm:grid-cols-12 gap-5 py-6 border-b hairline-light">
-                <div className="sm:col-span-4">
+              <div className="grid grid-cols-2 gap-x-8 gap-y-5 py-6 border-b hairline-light">
+                <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-stone">
                     Starting CAD
                   </p>
@@ -181,7 +181,7 @@ export const TowerFloorSelector: React.FC<Props> = ({
                     {activeTier.priceLabel}
                   </p>
                 </div>
-                <div className="sm:col-span-3">
+                <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-stone">
                     Interior
                   </p>
@@ -189,7 +189,7 @@ export const TowerFloorSelector: React.FC<Props> = ({
                     {activeTier.interiorSqFt.toLocaleString()} sq ft
                   </p>
                 </div>
-                <div className="sm:col-span-2">
+                <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-stone">
                     Exterior
                   </p>
@@ -197,7 +197,7 @@ export const TowerFloorSelector: React.FC<Props> = ({
                     {activeTier.terraceSqFt.toLocaleString()} sq ft
                   </p>
                 </div>
-                <div className="sm:col-span-3">
+                <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-stone">
                     Layout
                   </p>
