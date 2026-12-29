@@ -93,8 +93,8 @@ export const InteractiveFloorPlans: React.FC<Props> = ({
                   strokeWidth="0.35"
                   strokeDasharray="1.2 0.8"
                 />
-                <text x="50" y="13.5" textAnchor="middle" fill="#B8965A" fontSize="2.1" letterSpacing="0.4" fontFamily="JetBrains Mono">
-                  CANTILEVERED WATERFRONT LOGGIA / BURRARD INLET EXPOSURE
+                <text x="50" y="6.8" textAnchor="middle" fill="#C9A86A" fontSize="2.0" letterSpacing="0.45" fontFamily="JetBrains Mono">
+                  WATERFRONT LOGGIA · BURRARD INLET
                 </text>
 
                 {/* Exterior Glazed Curtain Wall Shell */}

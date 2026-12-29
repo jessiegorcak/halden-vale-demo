@@ -9,8 +9,8 @@ export default {
         travertine: '#F5F2EC',
         limestone: '#FAF8F4',
         bronze: '#B8965A',
-        brass: '#8C6F3E',
-        stone: '#6B6860',
+        brass: '#74592B',
+        stone: '#524F48',
         ink: '#141517',
       },
       fontFamily: {

@@ -23,7 +23,7 @@ export const Navbar: React.FC = () => {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
         scrolled
-          ? 'bg-obsidian/88 backdrop-blur-md border-b border-travertine/10 py-3.5'
+          ? 'bg-obsidian/95 backdrop-blur-md border-b border-travertine/10 py-3.5'
           : 'bg-gradient-to-b from-obsidian/80 via-obsidian/35 to-transparent py-5'
       }`}
     >
@@ -32,7 +32,7 @@ export const Navbar: React.FC = () => {
           <span className="font-serif text-xl sm:text-2xl tracking-[0.14em] text-travertine font-normal">
             HALDEN <span className="text-bronze italic font-light">&amp;</span> VALE
           </span>
-          <span className="hidden md:inline-block font-mono text-[10px] tracking-[0.22em] text-travertine/55 uppercase">
+          <span className="hidden md:inline-block font-mono text-[10px] tracking-[0.22em] text-travertine/75 uppercase">
             Coal Harbour
           </span>
         </a>

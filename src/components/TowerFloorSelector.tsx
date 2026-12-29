@@ -172,32 +172,32 @@ export const TowerFloorSelector: React.FC<Props> = ({
               </div>
 
               {/* Price + Key Metrics */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 py-6 border-b hairline-light">
-                <div>
+              <div className="grid grid-cols-2 sm:grid-cols-12 gap-5 py-6 border-b hairline-light">
+                <div className="sm:col-span-4">
                   <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-stone">
                     Starting CAD
                   </p>
-                  <p className="font-serif text-2xl sm:text-3xl text-ink mt-1">
+                  <p className="font-serif text-2xl text-ink mt-1 whitespace-nowrap">
                     {activeTier.priceLabel}
                   </p>
                 </div>
-                <div>
+                <div className="sm:col-span-3">
                   <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-stone">
                     Interior
                   </p>
-                  <p className="font-mono text-base text-ink mt-2">
+                  <p className="font-mono text-sm text-ink mt-2 whitespace-nowrap">
                     {activeTier.interiorSqFt.toLocaleString()} sq ft
                   </p>
                 </div>
-                <div>
+                <div className="sm:col-span-2">
                   <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-stone">
                     Exterior
                   </p>
-                  <p className="font-mono text-base text-ink mt-2">
+                  <p className="font-mono text-sm text-ink mt-2 whitespace-nowrap">
                     {activeTier.terraceSqFt.toLocaleString()} sq ft
                   </p>
                 </div>
-                <div>
+                <div className="sm:col-span-3">
                   <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-stone">
                     Layout
                   </p>

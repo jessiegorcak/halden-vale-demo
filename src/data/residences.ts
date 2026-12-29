@@ -364,7 +364,7 @@ export const FLOOR_PLANS: FloorPlan[] = [
         name: "Sunset Loggia",
         dimensions: "28.0 ft × 10.0 ft",
         x: 34,
-        y: 12,
+        y: 19,
         finish: "Heated travertine pavers & frameless glass",
         description: "Recessed four-season outdoor room with flush ceiling infrared heaters and natural gas BBQ connection.",
         previewImage: "/media/pano-terrace.webp"
@@ -419,7 +419,7 @@ export const FLOOR_PLANS: FloorPlan[] = [
         name: "Cantilevered Sky Loggia",
         dimensions: "42.0 ft × 10.0 ft",
         x: 42,
-        y: 11,
+        y: 19,
         finish: "Honed travertine deck & architectural linear fire",
         description: "Seamless zero-threshold sliding glass doors extend the living gallery directly into the coastal air.",
         previewImage: "/media/pano-terrace.webp"
@@ -474,7 +474,7 @@ export const FLOOR_PLANS: FloorPlan[] = [
         name: "Rooftop Pool & Sunken Fire Court",
         dimensions: "54.0 ft × 31.0 ft",
         x: 50,
-        y: 12,
+        y: 19,
         finish: "Heated infinity plunge pool & sunken travertine lounge",
         description: "Private 1,680 sq ft rooftop estate suspended 456 feet above Burrard Inlet.",
         previewImage: "/media/pano-terrace.webp"
