@@ -40,7 +40,7 @@ const ATMOSPHERE_META: Record<
   },
   golden: {
     label: 'Golden Hour',
-    shortLabel: 'Golden Hour',
+    shortLabel: 'Golden',
     telemetry: '07:15 PM · SUN 11° WSW · DRONE APPROACH',
     temp: '2,900K',
     still: '/media/hero-golden-start.webp',
@@ -283,7 +283,7 @@ export const DroneScrollHero: React.FC<DroneScrollHeroProps> = ({
               style={{
                 transform: `scale(${1 + progress * 0.08})`,
               }}
-              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-out ${
+              className={`absolute inset-0 w-full h-full object-cover object-[66%_center] sm:object-center transition-opacity duration-700 ease-out ${
                 active ? 'opacity-100' : 'opacity-0 pointer-events-none'
               }`}
             />
@@ -388,7 +388,7 @@ export const DroneScrollHero: React.FC<DroneScrollHeroProps> = ({
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
             <div
-              className="flex items-center gap-1 sm:gap-1.5 overflow-x-auto"
+              className="grid grid-cols-4 sm:flex items-center gap-1 sm:gap-1.5 w-full sm:w-auto"
               role="radiogroup"
               aria-label="Time of day lighting"
             >
@@ -409,7 +409,7 @@ export const DroneScrollHero: React.FC<DroneScrollHeroProps> = ({
                     onMouseEnter={() => preloadVariant(id)}
                     onFocus={() => preloadVariant(id)}
                     onKeyDown={(e) => handleKeyDown(e, idx)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] uppercase tracking-[0.15em] transition-all whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze ${
+                    className={`inline-flex min-h-[44px] items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-2 text-[10px] sm:text-[11px] uppercase tracking-[0.1em] sm:tracking-[0.15em] transition-all whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-bronze ${
                       active
                         ? isDay
                           ? 'bg-obsidian text-white font-medium shadow-sm'
@@ -420,7 +420,7 @@ export const DroneScrollHero: React.FC<DroneScrollHeroProps> = ({
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0" />
-                    <span>{ATMOSPHERE_META[id].label}</span>
+                    <span className="sm:hidden">{ATMOSPHERE_META[id].shortLabel}</span><span className="hidden sm:inline">{ATMOSPHERE_META[id].label}</span>
                   </button>
                 );
               })}
