@@ -10,6 +10,7 @@ import { NeighbourhoodMap } from './components/NeighbourhoodMap';
 import { PrivateShowingForm } from './components/PrivateShowingForm';
 import { FLOOR_TIERS, FloorTier } from './data/residences';
 import { HubReturnPill } from "./components/HubReturnPill";
+import { ClutchConciergeDock } from "./components/ClutchConciergeDock";
 
 const VALID_MODES: Atmosphere[] = ['morning', 'midday', 'golden', 'night'];
 
@@ -141,6 +142,25 @@ export function App() {
           </div>
         </div>
       </footer>
+      <ClutchConciergeDock
+        brandSlug="halden"
+        brandName="Halden & Vale"
+        tagline="Private Residences Concierge"
+        accent="#C5A36A"
+        theme="dark"
+        apiUrl="https://signature-3d-web-production.up.railway.app/api/concierge"
+        services={[
+          { name: "Private Architectural Residence Tour", price: "By Appointment" },
+          { name: "Crown Collection Penthouse Dossier", price: "$6.8M+ CAD" },
+          { name: "Sky Residence Floorplan Review", price: "$3.4M+ CAD" },
+        ]}
+        quickPrompts={[
+          "Tell me about the available residences and views",
+          "Can I book a private showing?",
+          "What makes Halden & Vale unique?",
+        ]}
+        ctaLabel="Schedule Private Showing"
+      />
     </div>
   );
 }
