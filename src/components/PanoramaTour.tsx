@@ -405,6 +405,7 @@ export const PanoramaTour: React.FC = () => {
                 <button
                   key={hs.id}
                   type="button"
+                  aria-label={`${hs.label} — ${hs.sublabel}`}
                   onClick={(e) => {
                     e.stopPropagation();
                     if (hs.targetRoomId) {

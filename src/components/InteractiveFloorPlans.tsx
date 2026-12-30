@@ -153,7 +153,7 @@ export const InteractiveFloorPlans: React.FC<Props> = ({
                     type="button"
                     onClick={() => setActiveRoom(rm)}
                     style={{ left: `${rm.x}%`, top: `${rm.y}%` }}
-                    aria-label={`Inspect ${rm.name}`}
+                    aria-label={`${rm.name}`}
                     className={`absolute -translate-x-1/2 -translate-y-1/2 flex items-center gap-2 transition-all focus:outline-none ${
                       selected ? 'z-20 scale-105' : 'z-10 hover:scale-105'
                     }`}

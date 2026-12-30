@@ -126,7 +126,7 @@ export function App() {
                 href="https://clutchscale.com"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-bronze hover:text-travertine transition-colors"
+                className="text-bronze underline decoration-bronze/50 underline-offset-4 hover:text-travertine hover:decoration-travertine transition-colors"
               >
                 ClutchScale AI
               </a>
