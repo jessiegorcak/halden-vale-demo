@@ -9,6 +9,7 @@ import { MortgageCalculator } from './components/MortgageCalculator';
 import { NeighbourhoodMap } from './components/NeighbourhoodMap';
 import { PrivateShowingForm } from './components/PrivateShowingForm';
 import { FLOOR_TIERS, FloorTier } from './data/residences';
+import { HubReturnPill } from "./components/HubReturnPill";
 
 const VALID_MODES: Atmosphere[] = ['morning', 'midday', 'golden', 'night'];
 
@@ -52,6 +53,7 @@ export function App() {
     <div className="min-h-screen bg-obsidian text-travertine">
       <CinematicPolishLayer />
       <Navbar isDaylight={isDaylight} />
+        <HubReturnPill />
       <main>
         <DroneScrollHero atmosphere={atmosphere} onAtmosphereChange={setAtmosphere} />
 
