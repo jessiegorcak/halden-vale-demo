@@ -1,3 +1,4 @@
+import { CinematicPolishLayer } from './components/CinematicPolishLayer';
 import React, { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { DroneScrollHero, type Atmosphere } from './components/DroneScrollHero';
@@ -49,6 +50,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-obsidian text-travertine">
+      <CinematicPolishLayer />
       <Navbar isDaylight={isDaylight} />
       <main>
         <DroneScrollHero atmosphere={atmosphere} onAtmosphereChange={setAtmosphere} />
